@@ -5,21 +5,21 @@ using UnityEngine.SceneManagement;
 public class MapController : MonoBehaviour
 {
     //fields for the map scroll area, node prefab, and that connection prefab
-    [SerializeField] private RectTransform mapArea;
-    [SerializeField] private MapNodeUI nodePrefab;
-    [SerializeField] private Image connectionPrefab;
+    [SerializeField] private RectTransform _mapArea;
+    [SerializeField] private MapNodeUI _nodePrefab;
+    [SerializeField] private Image _connectionPrefab;
 
     //fields for the node spacing, offsets, and how thick the connection is
-    [SerializeField] private float horizontalSpacing = 260f;
-    [SerializeField] private float verticalSpacing = 110f;
-    [SerializeField] private float connectionThickness = 5f;
-    [SerializeField] private float randomOffset = 20f;
+    [SerializeField] private float _horizontalSpacing = 260f;
+    [SerializeField] private float _verticalSpacing = 110f;
+    [SerializeField] private float _connectionThickness = 5f;
+    [SerializeField] private float _randomOffset = 20f;
 
     //fields for the scenes, add event and stuff later
-    [SerializeField] private string combat = "Combat";
+    [SerializeField] private string _combat = "Combat";
 
     //a vector to hold the position of all the nodes
-    private Vector2[] nodePositions;
+    private Vector2[] _nodePositions;
 
     private void Start()
     {
@@ -36,7 +36,7 @@ public class MapController : MonoBehaviour
     private void GenerateMap()
     {
         //store the position of every node
-        nodePositions = new Vector2[RunState.TotalNodes];
+        _nodePositions = new Vector2[RunState.TotalNodes];
 
         int index = 0;
 
@@ -51,27 +51,27 @@ public class MapController : MonoBehaviour
                 MapNodeData node = RunState.Nodes[index];
 
                 //get the horizontal position based on the node's coloumn
-                float x = (column - (count - 1) / 2f) * horizontalSpacing;
+                float x = (column - (count - 1) / 2f) * _horizontalSpacing;
 
                 //then get the vertical spacing based on the row
-                float y = -500f + row * verticalSpacing; 
+                float y = -500f + row * _verticalSpacing; 
 
                 //move the nodes around a little bit for add some randomness
                 if (node.encounterType != "Boss")
                 {
-                    x += Random.Range(-randomOffset, randomOffset);
+                    x += Random.Range(-_randomOffset, _randomOffset);
                 }//end if
 
                 //save the position
-                nodePositions[index] = new Vector2(x, y);
+                _nodePositions[index] = new Vector2(x, y);
                     
                 index++;
             }//end inner for
         }//end for
 
         //resize it to fit in the map
-        float totalHeight = 200f + (RunState.TotalRows - 1) * verticalSpacing;
-        mapArea.sizeDelta = new Vector2(600f, totalHeight);
+        float totalHeight = 200f + (RunState.TotalRows - 1) * _verticalSpacing;
+        _mapArea.sizeDelta = new Vector2(600f, totalHeight);
 
         //create the connections and the nodes
         GenerateConnections();
@@ -108,19 +108,19 @@ public class MapController : MonoBehaviour
                 }//end if
 
                 //get the position of the nodes being connected
-                Vector2 start = nodePositions[node.index];
-                Vector2 end = nodePositions[nextIndex];
+                Vector2 start = _nodePositions[node.index];
+                Vector2 end = _nodePositions[nextIndex];
 
                 //Get the direction
                 Vector2 direction = end - start;
 
                 //make the line and get its geometry
-                Image line = Instantiate(connectionPrefab, mapArea);
+                Image line = Instantiate(_connectionPrefab, _mapArea);
                 RectTransform lineTransform = line.GetComponent<RectTransform>();
 
                 //place the line between two two points and set the thickness
                 lineTransform.anchoredPosition = (start + end) / 2f;
-                lineTransform.sizeDelta = new Vector2( direction.magnitude, connectionThickness);
+                lineTransform.sizeDelta = new Vector2( direction.magnitude, _connectionThickness);
 
                 //get the angle of the connection line and spin it that way
                 float angle = Mathf.Atan2( direction.y,direction.x) * Mathf.Rad2Deg;
@@ -145,7 +145,7 @@ public class MapController : MonoBehaviour
             }//end if
 
             //create a new map
-            MapNodeUI newNode = Instantiate(nodePrefab, mapArea);
+            MapNodeUI newNode = Instantiate(_nodePrefab, _mapArea);
 
             //get the position for the node
             RectTransform nodeTransform = newNode.GetComponent<RectTransform>();
@@ -156,7 +156,7 @@ public class MapController : MonoBehaviour
             nodeTransform.pivot = new Vector2(0.5f, 0.5f);
 
             //place the node at its saved positions
-            nodeTransform.anchoredPosition = nodePositions[node.index];
+            nodeTransform.anchoredPosition = _nodePositions[node.index];
 
             //check if it can be clicked
             bool available = RunState.CanEnterNode(node.index);
@@ -174,7 +174,7 @@ public class MapController : MonoBehaviour
             return;
         }//end if
 
-        SceneManager.LoadScene(combat);
+        SceneManager.LoadScene(_combat);
     }//end OnNodeSelected
 
 }//end MapController

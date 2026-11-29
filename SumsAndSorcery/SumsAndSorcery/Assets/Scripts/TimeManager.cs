@@ -62,13 +62,5 @@ public class TimeManager
         Time.timeScale = RegularTimeScale;
     }
 
-    //~ Not necessary: why?
-    /*
-    //private static AudioListener _activeListener;
-    public static void SetAudioListener(AudioListener activeListener)
-    {
-        _activeListener = activeListener;
-    }
-    */
 }
 
