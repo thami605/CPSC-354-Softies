@@ -56,14 +56,14 @@ public class PauseHandler : MonoBehaviour
     {
         if (!_pauseMenu.activeSelf)
         {
-            UnityEngine.Cursor.lockState = CursorLockMode.None;   //added these two things
+            //UnityEngine.Cursor.lockState = CursorLockMode.None;   //added these two things
             _pauseMenu.SetActive(true);
             _audioMenu.SetActive(false);
             TimeManager.PauseGame();
         }
         else
         {
-            UnityEngine.Cursor.lockState = CursorLockMode.Locked;
+            //UnityEngine.Cursor.lockState = CursorLockMode.Locked;
             _pauseMenu.SetActive(false);
             _audioMenu.SetActive(false);
             TimeManager.UnpauseGame();
@@ -77,7 +77,7 @@ public class PauseHandler : MonoBehaviour
     public void ExitLevel()
     {
         TimeManager.UnpauseGame();
-        SceneManager.LoadScene("MainMenu");
+        SceneManager.LoadScene("MainMenu"); //will eventually need logic for saving and whatnot
     }
 
     // Name:        DisplayAudioSettings
