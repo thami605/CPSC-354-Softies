@@ -11,10 +11,17 @@ using UnityEngine;
 
 public class CharacterBase : MonoBehaviour
 {
-    protected int maxHealth;
-    protected int currentHealth;
-    protected int block;
+    public int maxHealth {  get; protected set; }
+    public int currentHealth { get; protected set; }
+    public int block { get; protected set; }
 
+
+    public void MakeCharacter(int health)
+    {
+        maxHealth = health;
+        currentHealth = health;
+        block = 0;
+    }
 
     public void TakeDamage(int amount)
     {

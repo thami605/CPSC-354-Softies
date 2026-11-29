@@ -17,7 +17,8 @@ public class MapNodeData
     //booleans for if the nodes has been completed, or if it has been removed
     public bool completed;
     public bool removed;
-}
+
+}//end MapNodeData
 
 public static class RunState
 {
