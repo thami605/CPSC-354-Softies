@@ -30,6 +30,9 @@ public class MainMenuHandler : MonoBehaviour
     [Tooltip("start of level 1")]
     private int levelSceneIndex;
 
+    [SerializeField]
+    private RunManager _runManager;
+
     //[SerializeField]
     //private VideoPlayer _creditsPlayer;
 
@@ -106,7 +109,7 @@ public class MainMenuHandler : MonoBehaviour
     // Returns:     None
     public void StartRun()
     {
-        RunState.StartNewRun();
+        _runManager.StartNewRun();
 
         SceneManager.LoadScene("Map");
     }

@@ -1,3 +1,12 @@
+/**********************************************************************
+ * Author/Editor:  Noah Stern (IT & GD)                                                                                                              
+ * Creation Date:  November 17, 2026
+ * Last Modified:  November 29, 2026
+ * Project:        Sums & Sorcery
+ * Filename:       MapNodeUI.cs
+ * Purpose:        Handles MapNode logic, specifically its color and what it does on click
+ * Modifications:  Listed at the bottom of the file. 
+ **********************************************************************/
 using System;
 using UnityEngine;
 using UnityEngine.UI;

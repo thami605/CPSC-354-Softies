@@ -1,7 +1,7 @@
 /**********************************************************************
- * Author/Editor:  Tre Hamilton (CS)                                                                                                              
+ * Author/Editor:  Tre Hamilton (CS), Noah Stern (GD & IT)                                                                                                             
  * Creation Date:  November 17, 2026
- * Last Modified:  November 17, 2026
+ * Last Modified:  November 29, 2026
  * Project:        Sums & Sorcery
  * Filename:       CombatManager.cs
  * Purpose:        
@@ -12,67 +12,190 @@ using UnityEngine.SceneManagement;
 
 public class CombatManager : MonoBehaviour
 {
-    private Player player;
-    //private List<Enemy> enemies;
-    //private expressionManager expressionManager;
-    private int turnNumber;
-    //private TurnState currentTurn;
-    
+    private Player _player;
+    //private List<Enemy> _enemy; THE CORRECT VERSION, but not for the prototype
+    [SerializeField] private GameObject _enemyPrefab;
+    private Enemy _enemy;
+    //private expressionManager _expressionManager;
+    public int turnNumber { get; private set; }
+    //private TurnState _currentTurn;
+    private bool _isCombatActive;
+
+
+    //Call when scene starts
+    private void Start()
+    {
+        StartCombat();
+    }//end Start
+
+
     public void StartCombat() 
     {
-        // Initialize combat state
-    }
+        //Get the player and enemys
+        _player = FindAnyObjectByType<Player>();
+        if (_player == null)
+        {
+            Debug.LogError("Player could not be found");
+            return;
+        }
+
+        GameObject enemyObject = Instantiate(_enemyPrefab);
+
+        _enemy = enemyObject.GetComponentInChildren<Enemy>();
+
+        _enemy.MakeEnemy();
+
+       //_enemy = FindAnyObjectByType<Enemy>();
+
+        if (_enemy == null)
+        {
+            Debug.LogError("enemy could not be found");
+            return;
+        }
+
+        //Reset combat trackers (turn number and combat active boolean)
+        turnNumber = 1;
+        _isCombatActive = true;
+
+        Debug.Log("is combat active: " + _isCombatActive);
+
+        StartPlayerTurn();
+    }//end StartCombat
 
     public void EndCombat() 
     {
-        // Clean up combat state
+        if( _isCombatActive  == false)
+        {
+            return;
+        }//end if
+
+        _isCombatActive = false;
         SceneManager.LoadScene("Map");
         RunState.CompleteCurrentNode();
     }
 
     public void StartPlayerTurn() 
     {
-        // Logic for starting the player's turn
+        if(_isCombatActive == false ||  _player == null)
+        {
+            return;
+        }//end if
+
+        _player.RestoreEnergy();
+
+        Debug.Log("Player Turn: " + turnNumber);
     }
 
     public void EndPlayerTurn() 
     {
-        // Logic for ending the player's turn
-    }
+        if(CheckVictoryConditions() == true)
+        {
+            EndCombat();
+            return;
+        }//end if
 
-    public void ExecuteAttack(CharacterBase attacker, CharacterBase target) 
-    {
-        // Logic for executing an attack
-    }
+        if(CheckDefeatConditions() == true)
+        {
+            _isCombatActive = false;
+            Debug.Log("Player lost");
+            return;
+        }//end if
 
-    public void ExecuteDefend(CharacterBase defender) 
+        //Start the enemy's turn
+        StartEnemyTurn();
+
+    }//end EndPlayerTurn
+
+    //Added an int amount
+    public void ExecuteAttack(CharacterBase attacker, CharacterBase target, int amount) 
     {
-        // Logic for executing a defend action
-    }
+        if (_isCombatActive == false || attacker == null || target == null)
+        {
+            return;
+        }//end if
+
+        target.TakeDamage(amount);
+
+        Debug.Log("Attack just dealt: " + amount);
+
+        if(CheckVictoryConditions() == true)
+        {
+            EndCombat();
+        }//end if
+    }//end ExecuteAttack
+
+    //Added int amount
+    public void ExecuteDefend(CharacterBase defender, int amount) 
+    {
+        if(_isCombatActive == false || defender == null)
+        {
+            return;
+        }//end if
+
+        defender.Block(amount);
+
+        Debug.Log(defender + " gained " + amount + " block");
+    }//end ExecuteDefend
 
     public bool CheckVictoryConditions() 
     {
-        // Logic to check if the player has won
-        return false;
-    }
+        if (_enemy != null && _enemy.IsAlive() == false)
+        {
+            return true;
+        }//end if
+        else
+        {
+            return false;
+        }//end else
+    }//end CheckVictoryConditions
 
     public bool CheckDefeatConditions() 
     {
-        // Logic to check if the player has lost
-        return false;
-    }
-    
+        if(_player != null && _player.IsAlive() == false)
+        {
+            return true;
+        }//end if
+        else
+        {
+            return false;
+        }//end else
+    }//end CheckDefeatConditions
 
-}
+
+    public void StartEnemyTurn()
+    {
+        if(_isCombatActive == false || _enemy == null)
+        {
+            return;
+        }//end if
+
+        _enemy.Attack(_player);
+
+        if(CheckDefeatConditions() == true)
+        {
+            Debug.Log("Player lost");
+            _isCombatActive = false;
+            return;
+        }//end if
+
+        //Reset the player's block, increment the turn number start the player's turn
+        _player.ResetBlock();
+        turnNumber++;
+        StartPlayerTurn();
+
+
+    }//end StartEnemyTurn
+    
+}//end CombatManager
 
 /**********************************************************************/
 /*
 /* MODIFICATION HISTORY
 /*
 /**********************************************************************/
-/* Author:     Tre Hamilton                                                   
-/* Date:       November 17, 2026
-/* Update:     Created class with basic structure from Class diagram
-/* Time Spent: 10 minutes
+/* Author:     Noah Stern, Tre Hamilton                                                   
+/* Date:       November 29, 2026
+/* Update:     Implemented basic prototype variants of methods
+/* Time Spent: 50 minutes
 /*
 /**********************************************************************/

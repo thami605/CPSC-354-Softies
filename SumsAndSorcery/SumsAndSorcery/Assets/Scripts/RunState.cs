@@ -1,3 +1,13 @@
+/**********************************************************************
+ * Author/Editor:  Noah Stern (IT & GD)                                                                                                              
+ * Creation Date:  November 17, 2026
+ * Last Modified:  November 29, 2026
+ * Project:        Sums & Sorcery
+ * Filename:       RunState.cs
+ * Purpose:        Handles logic with Map creation and individual map nodes, keeps track of run progress
+ * Modifications:  Listed at the bottom of the file. 
+ **********************************************************************/
+
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -57,8 +67,9 @@ public static class RunState
     //A boolean to keep track of if the run is done
     public static bool RunCompleted { get; private set; }
 
+
     //Starts a new run
-    public static void StartNewRun()
+    public static void MapNewRun()
     {
         Nodes.Clear(); //clear old map
 
@@ -96,7 +107,7 @@ public static class RunState
 
         GenerateConnections(); //Connects the nodes together
         RemoveUnconnectedNodes(); //gets rid of any nodes that had no connections
-    }
+    }//end MapNewRun
 
     //connects all the nodes together
     private static void GenerateConnections()
@@ -302,3 +313,14 @@ public static class RunState
     }//end resetStatistics
 
 }//end RunState
+/**********************************************************************/
+/*
+/* MODIFICATION HISTORY
+/*
+/**********************************************************************/
+/* Author:     Noah Stern                                                   
+/* Date:       November 29, 2026
+/* Update:     Finished commenting
+/* Time Spent: 90 minutes
+/*
+/**********************************************************************/

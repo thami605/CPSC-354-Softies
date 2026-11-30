@@ -26,7 +26,7 @@ public class MapController : MonoBehaviour
         //make a run if there isnt a run yet
         if (!RunState.HasRun)
         {
-            RunState.StartNewRun();
+            RunState.MapNewRun();
         }
         //create the map when the scene loads
         GenerateMap();
