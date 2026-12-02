@@ -44,30 +44,13 @@ public class ExpressionManager : MonoBehaviour
         return operandValues[index];
     }
 
-    //Calculates the result using the expression's current operators,
-    //so the damage always matches the result shown on screen
+    //Just calculates the basic implementation of + then *
     public int Calculate()
     {
-        if (mathExpressions != null && mathExpressions.Length > 0 && mathExpressions[0] != null)
-        {
-            return mathExpressions[0].Calculate();
-        }//end if
+        int total = operandValues[0] + operandValues[1] * operandValues[2];
 
-        //Fallback if no MathExpression is assigned: the original a + b * c
-        return operandValues[0] + operandValues[1] * operandValues[2];
+        return total;
     }//end Calculate
-
-    //Gives every expression new random operators
-    public void RandomizeExpressions()
-    {
-        foreach (MathExpression mathExpression in mathExpressions)
-        {
-            if (mathExpression != null)
-            {
-                mathExpression.RandomizeOperators();
-            }//end if
-        }//end foreach
-    }//end RandomizeExpressions
 
     //My implementation may have made this uneccessary sorry
     /*public void AddCard(Card card)

@@ -162,7 +162,7 @@ public class MapController : MonoBehaviour
             bool available = RunState.CanEnterNode(node.index);
 
             //set up the node's appearance and click
-            newNode.Setup(node.index,available,node.completed,OnSelected,node.encounterType);
+            newNode.Setup(node.index,available,node.completed,OnSelected);
         }//end foreach
     }
 

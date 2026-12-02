@@ -12,80 +12,14 @@ using TMPro;
 
 public class MathExpression : MonoBehaviour
 {
-    //The operators an expression can use
-    public enum Operator
-    {
-        Add,
-        Subtract,
-        Multiply
-    }
-
     private int[] operands = new int[3]; // Array to hold operand values
     [SerializeField] private Transform[] operandSlots; // TMP slots for operands
     [SerializeField] private Transform resultSlot; // TMP slot for the result
 
-    //The two operators in "a ? b ? c". Defaults to the original a + b x c
-    [SerializeField] private Operator[] operators = { Operator.Add, Operator.Multiply };
-    [SerializeField] private TMP_Text[] operatorLabels; // Text that shows each operator (optional)
-
     void Start()
     {
         ResetOperands();
-        UpdateOperatorLabels();
     }
-
-    /// <summary>
-    /// Picks two random operators. Called at the start of each player turn.
-    /// </summary>
-    public void RandomizeOperators()
-    {
-        for (int i = 0; i < operators.Length; i++)
-        {
-            operators[i] = (Operator)Random.Range(0, System.Enum.GetValues(typeof(Operator)).Length);
-        }//end for
-
-        UpdateOperatorLabels();
-        Debug.Log("New expression: a " + OperatorSymbol(operators[0]) + " b " + OperatorSymbol(operators[1]) + " c");
-    }//end RandomizeOperators
-
-    //Shows the current operators in the UI
-    private void UpdateOperatorLabels()
-    {
-        if (operatorLabels == null)
-        {
-            return;
-        }//end if
-
-        for (int i = 0; i < operatorLabels.Length && i < operators.Length; i++)
-        {
-            if (operatorLabels[i] != null)
-            {
-                operatorLabels[i].text = OperatorSymbol(operators[i]);
-            }//end if
-        }//end for
-    }//end UpdateOperatorLabels
-
-    public static string OperatorSymbol(Operator op)
-    {
-        switch (op)
-        {
-            case Operator.Add: return "+";
-            case Operator.Subtract: return "-";
-            case Operator.Multiply: return "x";
-            default: return "?";
-        }//end switch
-    }//end OperatorSymbol
-
-    private static int Apply(int left, Operator op, int right)
-    {
-        switch (op)
-        {
-            case Operator.Add: return left + right;
-            case Operator.Subtract: return left - right;
-            case Operator.Multiply: return left * right;
-            default: return left;
-        }//end switch
-    }//end Apply
 
     void Update()
     {
@@ -165,20 +99,11 @@ public class MathExpression : MonoBehaviour
     /// Performs the calculation for the expression.
     /// </summary>
     /// <returns>The calculated result.</returns>
-    /// <summary>
-    /// Calculates "a op1 b op2 c" using normal order of operations
-    /// (multiplication happens before addition/subtraction).
-    /// </summary>
-    public int Calculate()
+    private int Calculate()
     {
-        //If the second operator binds tighter than the first, do b op2 c first: a op1 (b op2 c)
-        if (operators[1] == Operator.Multiply && operators[0] != Operator.Multiply)
-        {
-            return Apply(operands[0], operators[0], Apply(operands[1], operators[1], operands[2]));
-        }//end if
-
-        //Otherwise work left to right: (a op1 b) op2 c
-        return Apply(Apply(operands[0], operators[0], operands[1]), operators[1], operands[2]);
+        int result = operands[1] * operands[2];
+        result += operands[0];
+        return result;
     }
 
     /// <summary>

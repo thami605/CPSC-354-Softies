@@ -15,7 +15,7 @@ MonoBehaviour:
   cardName: Seven
   description: 7
   cardType: 00000000i
-  cost: 2
+  cost: 1
   health: 7
   damageMax: 7
   cardSprite: {fileID: 8131145978231449853, guid: a9de6a54e2a703549a7fda5f76f4c4c0, type: 3}

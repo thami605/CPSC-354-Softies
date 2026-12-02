@@ -15,7 +15,7 @@ MonoBehaviour:
   cardName: Eight
   description: Description for 8
   cardType: 00000000i
-  cost: 3
+  cost: 1
   health: 8
   damageMax: 8
   cardSprite: {fileID: -1838265636520015012, guid: 9e5962842114ed84185b9e109253e02f, type: 3}

@@ -28,7 +28,7 @@ public class MapNodeUI : MonoBehaviour
     private int nodeIndex;
 
     //sets up the appearance/color of the node when its clicked
-    public void Setup(int index, bool available, bool completed, Action<int> onSelected, string encounterType = "Combat")
+    public void Setup(int index, bool available, bool completed, Action<int> onSelected)
     {
         nodeIndex = index;
 
@@ -46,12 +46,12 @@ public class MapNodeUI : MonoBehaviour
         }//end if
         else if (available == true)
         {
-            _nodeText.text = encounterType;
+            _nodeText.text = "Combat";
             _nodeImage.color = _availableColor;
         }//end else if
         else
         {
-            _nodeText.text = encounterType == "Boss" ? "Boss" : "Locked";
+            _nodeText.text = "Locked";
             _nodeImage.color = _lockedColor;
         }//end else if else
 

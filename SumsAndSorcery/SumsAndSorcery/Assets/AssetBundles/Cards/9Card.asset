@@ -15,7 +15,7 @@ MonoBehaviour:
   cardName: Nine
   description: Description for 9
   cardType: 00000000i
-  cost: 3
+  cost: 1
   health: 9
   damageMax: 9
   cardSprite: {fileID: -1165799541260179018, guid: 11034a6033cad8749a98361905641f76, type: 3}
