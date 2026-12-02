@@ -43,14 +43,15 @@ public class Card : ScriptableObject
 }
 
 
-/**********************************************************************/
-/*
-/* MODIFICATION HISTORY
-/*
-/**********************************************************************/
-/* Author:     Tre Hamilton                                                   
-/* Date:       November 17, 2026
-/* Update:     Created class with basic structure from Class diagram
-/* Time Spent: 10 minutes
-/*
-/**********************************************************************/
+/**********************************************************************
+ *
+ * MODIFICATION HISTORY
+ *
+ **********************************************************************/
+/**********************************************************************
+ * Author:     Tre Hamilton                                                   
+ * Date:       November 17, 2026
+ * Update:     Created class with basic structure from Class diagram
+ * Time Spent: 10 minutes
+ *
+ **********************************************************************/

@@ -4,7 +4,10 @@
  * Last Modified:  December 1, 2026
  * Project:        Sums & Sorcery
  * Filename:       CardUI.cs
- * Purpose:        
+ * Purpose:        The CardUI class is responsible for managing the 
+ *                 visual representation of a card in the game. It 
+ *                 handles the setup of the card's image based on the 
+ *                 associated Card ScriptableObject.
  * Modifications:  Listed at the bottom of the file. 
  **********************************************************************/
 using UnityEngine;
@@ -30,3 +33,16 @@ public class CardUI : MonoBehaviour
         }
     }
 }
+
+/**********************************************************************
+ *
+ * MODIFICATION HISTORY
+ *
+ **********************************************************************/
+/**********************************************************************
+ * Author:     Tre Hamilton                                                   
+ * Date:       December 1, 2026
+ * Update:     Created class with basic structure from Class diagram
+ * Time Spent: 10 minutes
+ *
+ **********************************************************************/

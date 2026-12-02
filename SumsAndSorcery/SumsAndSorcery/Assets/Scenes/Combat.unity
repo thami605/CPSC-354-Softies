@@ -1700,7 +1700,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 0.4292453, b: 0.4292453, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1988,6 +1988,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f59c8167d7266443cb806d5576325412, type: 2}
   - {fileID: 11400000, guid: b0249d7bd0d834548a7abfef9b9ca82d, type: 2}
   - {fileID: 11400000, guid: 4a7f1d927419040d6bb6e1672c6d76e6, type: 2}
+  - {fileID: 11400000, guid: f59c8167d7266443cb806d5576325412, type: 2}
+  - {fileID: 11400000, guid: 4a7f1d927419040d6bb6e1672c6d76e6, type: 2}
+  - {fileID: 11400000, guid: 4a7f1d927419040d6bb6e1672c6d76e6, type: 2}
+  - {fileID: 11400000, guid: b0249d7bd0d834548a7abfef9b9ca82d, type: 2}
   expressionManager: {fileID: 986623320}
 --- !u!1 &410087039
 GameObject:
@@ -2349,9 +2353,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 558843034}
-        m_TargetAssemblyTypeName: PauseHandler, Assembly-CSharp
-        m_MethodName: ToggleMenu
+      - m_Target: {fileID: 364571596}
+        m_TargetAssemblyTypeName: CardManager, Assembly-CSharp
+        m_MethodName: DrawCard
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4872,7 +4876,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6270172593628177747, guid: 1e43b37a9f0d04d249bdc42fb05581c6, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -3770
+      value: -2851
       objectReference: {fileID: 0}
     - target: {fileID: 6270172593628177747, guid: 1e43b37a9f0d04d249bdc42fb05581c6, type: 3}
       propertyPath: m_AnchoredPosition.y

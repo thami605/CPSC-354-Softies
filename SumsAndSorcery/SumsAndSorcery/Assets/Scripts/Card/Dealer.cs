@@ -1,7 +1,7 @@
 /**********************************************************************
  * Author/Editor:  Tre Hamilton (CS)                                                                                                              
- * Creation Date:  December 5, 2026
- * Last Modified:  December 5, 2026
+ * Creation Date:  December 1, 2026
+ * Last Modified:  December 1, 2026
  * Project:        Sums & Sorcery
  * Filename:       Dealer.cs
  * Purpose:        
@@ -13,9 +13,18 @@ using System.IO;
 
 public class Dealer : MonoBehaviour
 {
-    private const float CardStackDelay = .01f;
-    
-    // Counter which keeps track current dealing movements in progress.
-	public int DealInProgress { get; set; }
     
 }
+
+/**********************************************************************
+ *
+ * MODIFICATION HISTORY
+ *
+ **********************************************************************/
+/**********************************************************************
+ * Author:     Tre Hamilton                                                   
+ * Date:       December 1, 2026
+ * Update:     Created class with basic structure from Class diagram
+ * Time Spent: 10 minutes
+ *
+ **********************************************************************/
