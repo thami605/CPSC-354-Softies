@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34bf24ff34a154c7c89242743fb749e3, type: 3}
+  m_Name: 9Card
+  m_EditorClassIdentifier: Assembly-CSharp::Card
+  cardName: Nine
+  description: Description for 9
+  cardType: 00000000i
+  cost: 1
+  health: 9
+  damageMax: 9
+  cardSprite: {fileID: -1165799541260179018, guid: 11034a6033cad8749a98361905641f76, type: 3}

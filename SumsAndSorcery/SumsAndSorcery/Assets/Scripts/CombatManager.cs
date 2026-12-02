@@ -33,6 +33,7 @@ public class CombatManager : MonoBehaviour
     {
         //Get the player and enemys
         _player = FindAnyObjectByType<Player>();
+        _player.ResetBlock();
         if (_player == null)
         {
             Debug.LogError("Player could not be found");
@@ -76,6 +77,7 @@ public class CombatManager : MonoBehaviour
 
     public void StartPlayerTurn() 
     {
+        
         if(_isCombatActive == false ||  _player == null)
         {
             return;

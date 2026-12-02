@@ -44,18 +44,32 @@ public class ExpressionManager : MonoBehaviour
         return operandValues[index];
     }
 
-    public void AddCard(Card card)
+    //Just calculates the basic implementation of + then *
+    public int Calculate()
+    {
+        int total = operandValues[0] + operandValues[1] * operandValues[2];
+
+        return total;
+    }//end Calculate
+
+    //My implementation may have made this uneccessary sorry
+    /*public void AddCard(Card card)
     {
         Debug.Log($"Card {card.name} added.");
         // Additional logic for adding the card can be implemented here
-    }
+    }*/
     
-    private void resetOperands()
+
+    //was private but i am working on this at 3:10am so now its public
+    public void ResetOperands()
     {
         for (int i = 0; i < operandValues.Length; i++)
         {
             operandValues[i] = 0;
         }
+
+        ResetAllExpressions();
+
         Debug.Log("Operands reset to 0.");
     }
 
@@ -64,7 +78,7 @@ public class ExpressionManager : MonoBehaviour
         // Logic to cast the expression can be implemented here
         Debug.Log("Expression cast.");
 
-        resetOperands(); // Reset operands after casting
+        ResetOperands(); // Reset operands after casting
     }
 
     

@@ -31,6 +31,8 @@ public class CombatUI : MonoBehaviour
     private Player _player;
     private Enemy _enemy;
     private CombatManager _combatManager;
+    private ExpressionManager _expressionManager;
+    private CardManager _cardManager;
 
     private bool _isBlocking = false;
 
@@ -40,6 +42,8 @@ public class CombatUI : MonoBehaviour
         _player = FindAnyObjectByType<Player>();
         _enemy = FindAnyObjectByType<Enemy>();
         _combatManager = FindAnyObjectByType<CombatManager>();
+        _expressionManager = FindAnyObjectByType<ExpressionManager>();
+        _cardManager = FindAnyObjectByType<CardManager>();
     }
     private void Update()
     {
@@ -129,20 +133,42 @@ public class CombatUI : MonoBehaviour
             return;
         }//end if
 
+        int total = _expressionManager.Calculate();
 
         if(_isBlocking == true)
         {
-            _combatManager.ExecuteDefend(_player, 5); //only does 5 right now, needs to be updated to accept the sum
+            _combatManager.ExecuteDefend(_player, total); //only does 5 right now, needs to be updated to accept the sum
             UpdateBlock();
             _player.SpendEnergy(1);//COMBAT UI TESTING
             UpdateEnergy(); //same
         }//end if
         else
         {
-            _combatManager.ExecuteAttack(_player, _enemy, 5);
+            _combatManager.ExecuteAttack(_player, _enemy, total);
             _player.SpendEnergy(1); //COMBAT UI TESTING
             UpdateEnergy();//same
         }//end else
+
+        _cardManager.ClearExpression();
     }//end Cast
+
+    public void DrawCard()
+    {
+        //check if the player has energy
+        if (_player.currentEnergy < 1)
+        {
+            Debug.Log("Not enough energy to draw a card!");
+            return;
+        }
+
+        //spend an energy
+        if (_player.SpendEnergy(1) == false)
+        {
+            return;
+        }
+
+        //draw the card
+        _cardManager.DrawCard();
+    }//end DrawCard
 
 }//end CombatUI

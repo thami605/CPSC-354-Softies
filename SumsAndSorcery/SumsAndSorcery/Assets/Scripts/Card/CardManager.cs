@@ -17,19 +17,25 @@ public class CardManager : MonoBehaviour
 {
     [SerializeField] private Transform canvasTransform; // Parent for the cards
     [SerializeField] private GameObject cardUIPrefab; // The card UI prefab
-    [SerializeField] private Card[] cards; // Array of Scriptable Objects representing cards
+    [SerializeField] private Deck deck; //The deck
+    //[SerializeField] private Card[] cards; // Array of Scriptable Objects representing cards
     [SerializeField] private ExpressionManager expressionManager; // Reference to the ExpressionManager
 
-    private Queue<Card> cardDeck; // Queue to manage the deck of cards
+    //private Queue<Card> cardDeck; // Queue to manage the deck of cards
     private List<GameObject> activeCards; // List to track active card UI elements
     private Card selectedCard; // Currently selected card
+
+
+    private Card[] cardsInExpression = new Card[3];//Cards in the expression
+
+    private GameObject[] cardsInExpressionUI = new GameObject[3]; //the UI of the cards in the expression
 
     /// <summary>
     /// Initializes the card UI and positions the first 7 cards on the canvas.
     /// </summary>
     private void Start()
     {
-        cardDeck = new Queue<Card>(cards); // Initialize the deck with all cards
+        //cardDeck = new Queue<Card>(cards); // Initialize the deck with all cards
         activeCards = new List<GameObject>();
 
         // Draw the first 7 cards
@@ -50,14 +56,21 @@ public class CardManager : MonoBehaviour
     /// </summary>
     public void DrawCard()
     {
-        if (cardDeck.Count <= 0)
+        Card card = deck.DrawCard();
+
+        if (card == null)
+        {
+            return;
+        }//end if
+
+        /*if (cardDeck.Count <= 0)
         {
             Debug.LogWarning("No more cards to draw!");
             return;
         }
 
         // Dequeue the next card from the deck
-        Card card = cardDeck.Dequeue();
+        Card card = cardDeck.Dequeue();*/
 
         // Instantiate the card UI and get its RectTransform
         GameObject cardUI = Instantiate(cardUIPrefab, canvasTransform);
@@ -182,7 +195,7 @@ public class CardManager : MonoBehaviour
         if (selectedCard != null)
         {
             AddCardToExpression(selectedCard, slotIndex);
-            selectedCard = null; // Clear the selection after adding
+            //selectedCard = null; // Clear the selection after adding
         }
         else
         {
@@ -197,14 +210,56 @@ public class CardManager : MonoBehaviour
     /// <param name="slotIndex">The index of the expression slot.</param>
     private void AddCardToExpression(Card card, int slotIndex)
     {
-        Vector3 slotPosition = IndexToExpressionTransform(slotIndex);
+        //If its an invalid slot, the stop
+        if(slotIndex < 0 || slotIndex >= cardsInExpression.Length)
+        {
+            return;
+        }//end if
+
+        //Check if that slot is already full
+        if (cardsInExpression[slotIndex] != null)
+        {
+            Debug.Log("spot was already occupied at: " + slotIndex);
+            return;
+        }//end if
+
+        //Make the UI for the card, then check its not null
+        GameObject UICard = FindCardUI(card);
+
+        if (UICard == null)
+        {
+            Debug.Log("couldnt find the card UI");
+            return;
+        }//end if
+
+        //Assign the card to the expression in logic and UI
+        cardsInExpression[slotIndex] = card;
+        cardsInExpressionUI[slotIndex] = UICard;
+
+        //move the UI card to the expression slot
+        Vector3 slotSpot = IndexToExpressionTransform(slotIndex);
+        UICard.GetComponent<RectTransform>().localPosition = slotSpot;
+
+        //remove it from the hand
+        activeCards.Remove(UICard);
+
+        //update the expression
+        expressionManager.SetOperandValues(slotIndex, card.damageMax);
+
+        //clear the selected card
+        selectedCard = null;
+
+        Debug.Log(card.cardName + " placed in expression slot " + slotIndex);
+
+        //OLD ADDCARDTOEXPRESSION
+        /*Vector3 slotPosition = IndexToExpressionTransform(slotIndex);
         GameObject cardUI = FindCardUI(card);
 
         cardUI.GetComponent<RectTransform>().localPosition = slotPosition;
         activeCards.Remove(cardUI);
         //Debug.Log($"Added card {card.cardName} to expression slot {slotIndex} at position {slotPosition}.");
-        expressionManager.SetOperandValues(slotIndex, card.damageMax); // Update the operand value
-    }
+        expressionManager.SetOperandValues(slotIndex, card.damageMax); // Update the operand value */
+    }//end AddCardToExpression
 
     /// <summary>
     /// Finds the UI GameObject associated with a specific card.
@@ -247,6 +302,32 @@ public class CardManager : MonoBehaviour
                 return Vector3.zero;
         }
     }
+
+    //fully clears the expression
+    public void ClearExpression()
+    {
+        //loop through the full expression slots
+        for (int i = 0; i < cardsInExpression.Length; i++)
+        {
+            //if its empty dont bother
+            if(cardsInExpression[i] == null)
+            {
+                continue;
+            }//end if
+
+            //Move it to the discard pile
+            deck.DiscardCard(cardsInExpression[i]);
+
+            //get rid of the cards UI
+            Destroy(cardsInExpressionUI[i]);
+
+            //Clear the cardsInExpression variables
+            cardsInExpression[i] = null;
+            cardsInExpressionUI[i] = null;
+        }//end foreach
+
+        expressionManager.ResetOperands();
+    }//end ClearExpression
 }
 
 /**********************************************************************

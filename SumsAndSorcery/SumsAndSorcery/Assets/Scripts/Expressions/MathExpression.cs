@@ -81,6 +81,8 @@ public class MathExpression : MonoBehaviour
             UpdateOperandTMP(i, 0);
         }
         Debug.Log("Operands reset in MathExpression.");
+
+        UpdateResult(0);
     }
 
     /// <summary>

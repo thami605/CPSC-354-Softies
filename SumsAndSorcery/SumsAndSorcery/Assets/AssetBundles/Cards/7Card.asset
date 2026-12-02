@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34bf24ff34a154c7c89242743fb749e3, type: 3}
+  m_Name: 7Card
+  m_EditorClassIdentifier: Assembly-CSharp::Card
+  cardName: Seven
+  description: 7
+  cardType: 00000000i
+  cost: 1
+  health: 7
+  damageMax: 7
+  cardSprite: {fileID: 8131145978231449853, guid: a9de6a54e2a703549a7fda5f76f4c4c0, type: 3}
