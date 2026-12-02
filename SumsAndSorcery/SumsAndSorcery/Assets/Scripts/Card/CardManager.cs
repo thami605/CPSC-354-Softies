@@ -20,6 +20,8 @@ public class CardManager : MonoBehaviour
     [SerializeField] private Deck deck; //The deck
     //[SerializeField] private Card[] cards; // Array of Scriptable Objects representing cards
     [SerializeField] private ExpressionManager expressionManager; // Reference to the ExpressionManager
+    [SerializeField] private int maxHandSize = 10; // Most cards the player can hold in hand at once
+    [SerializeField] private int startingHandSize = 7; // Cards drawn at the start of combat
 
     //private Queue<Card> cardDeck; // Queue to manage the deck of cards
     private List<GameObject> activeCards; // List to track active card UI elements
@@ -38,12 +40,50 @@ public class CardManager : MonoBehaviour
         //cardDeck = new Queue<Card>(cards); // Initialize the deck with all cards
         activeCards = new List<GameObject>();
 
-        // Draw the first 7 cards
-        for (int i = 0; i < 7; i++)
+        // Draw the starting hand
+        for (int i = 0; i < startingHandSize; i++)
         {
             DrawCard();
         }
     }
+
+    public int HandCount => activeCards == null ? 0 : activeCards.Count;
+    public int MaxHandSize => maxHandSize;
+    public bool IsHandFull => HandCount >= maxHandSize;
+
+    /// <summary>
+    /// True if at least one card has been placed in the expression.
+    /// </summary>
+    public bool HasCardsInExpression()
+    {
+        foreach (Card card in cardsInExpression)
+        {
+            if (card != null)
+            {
+                return true;
+            }//end if
+        }//end foreach
+
+        return false;
+    }//end HasCardsInExpression
+
+    /// <summary>
+    /// The energy cost of casting the current expression (the sum of each placed card's cost).
+    /// </summary>
+    public int GetExpressionCost()
+    {
+        int total = 0;
+
+        foreach (Card card in cardsInExpression)
+        {
+            if (card != null)
+            {
+                total += card.cost;
+            }//end if
+        }//end foreach
+
+        return total;
+    }//end GetExpressionCost
 
     void Update()
     {
@@ -54,13 +94,21 @@ public class CardManager : MonoBehaviour
     /// <summary>
     /// Draws a card from the deck and adds it to the canvas.
     /// </summary>
-    public void DrawCard()
+    /// <returns>True if a card was drawn.</returns>
+    public bool DrawCard()
     {
+        //Don't draw past the hand limit
+        if (IsHandFull)
+        {
+            Debug.Log("Hand is full! (" + maxHandSize + " cards)");
+            return false;
+        }//end if
+
         Card card = deck.DrawCard();
 
         if (card == null)
         {
-            return;
+            return false;
         }//end if
 
         /*if (cardDeck.Count <= 0)
@@ -80,7 +128,7 @@ public class CardManager : MonoBehaviour
         {
             Debug.LogError("Card prefab does not have a RectTransform component!");
             Destroy(cardUI); // Clean up the instantiated object
-            return;
+            return false;
         }
 
         // Position the card dynamically based on the number of active cards
@@ -90,12 +138,13 @@ public class CardManager : MonoBehaviour
         if (!SetupCardUI(cardUI, card))
         {
             Destroy(cardUI); // Clean up the instantiated object if setup fails
-            return;
+            return false;
         }
 
         // Add click listener and track the card
         AddClickListener(cardUI, card);
         activeCards.Add(cardUI);
+        return true;
     }//end DrawCard
 
     /// <summary>
@@ -182,6 +231,13 @@ public class CardManager : MonoBehaviour
     /// <param name="card">The clicked card.</param>
     private void OnCardClicked(Card card)
     {
+        //Ignore clicks on cards that are already sitting in the expression
+        GameObject cardUI = FindCardUI(card);
+        if (cardUI == null || activeCards.Contains(cardUI) == false)
+        {
+            return;
+        }//end if
+
         selectedCard = card;
         Debug.Log($"Card {card.cardName} selected.");
     }

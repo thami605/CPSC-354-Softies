@@ -122,52 +122,72 @@ public class CombatUI : MonoBehaviour
 
     public void Cast()
     {
-        if( _player == null || _combatManager == null)
+        if( _player == null || _combatManager == null || _cardManager == null)
         {
             return;
         }//end if
 
-        if (_player.currentEnergy <= 0)
+        //Don't let the player act once the fight is over (or during the enemy's turn)
+        if (_combatManager.isCombatActive == false)
         {
-            Debug.Log("Player out of energy");
+            return;
+        }//end if
+
+        //Need at least one card in the expression to cast
+        if (_cardManager.HasCardsInExpression() == false)
+        {
+            Debug.Log("Place a card in the expression before casting!");
+            return;
+        }//end if
+
+        //The cast costs the total energy cost of every card in the expression
+        int cost = _cardManager.GetExpressionCost();
+
+        if (cost > _player.currentEnergy)
+        {
+            Debug.Log("Not enough energy to cast! Cost: " + cost + ", Energy: " + _player.currentEnergy);
+            return;
+        }//end if
+
+        //Subtraction can make the result 0 or negative, which would do nothing, so don't waste the energy
+        if (_expressionManager.Calculate() <= 0)
+        {
+            Debug.Log("The expression's result is 0 or less, so casting it would do nothing!");
+            return;
+        }//end if
+
+        //SpendEnergy rejects 0, so only spend when the cast actually costs something
+        if (cost > 0 && _player.SpendEnergy(cost) == false)
+        {
             return;
         }//end if
 
         int total = _expressionManager.Calculate();
 
+        //Clear the expression BEFORE resolving, since killing the enemy can end the combat
+        _cardManager.ClearExpression();
+
         if(_isBlocking == true)
         {
-            _combatManager.ExecuteDefend(_player, total); //only does 5 right now, needs to be updated to accept the sum
-            UpdateBlock();
-            _player.SpendEnergy(1);//COMBAT UI TESTING
-            UpdateEnergy(); //same
+            _combatManager.ExecuteDefend(_player, total);
         }//end if
         else
         {
             _combatManager.ExecuteAttack(_player, _enemy, total);
-            _player.SpendEnergy(1); //COMBAT UI TESTING
-            UpdateEnergy();//same
         }//end else
 
-        _cardManager.ClearExpression();
+        UpdateBlock();
+        UpdateEnergy();
     }//end Cast
 
+    //Drawing is free, but the hand has a max size
     public void DrawCard()
     {
-        //check if the player has energy
-        if (_player.currentEnergy < 1)
-        {
-            Debug.Log("Not enough energy to draw a card!");
-            return;
-        }
-
-        //spend an energy
-        if (_player.SpendEnergy(1) == false)
+        if (_cardManager == null || _combatManager == null || _combatManager.isCombatActive == false)
         {
             return;
-        }
+        }//end if
 
-        //draw the card
         _cardManager.DrawCard();
     }//end DrawCard
 

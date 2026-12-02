@@ -20,11 +20,18 @@ public class CombatManager : MonoBehaviour
     public int turnNumber { get; private set; }
     //private TurnState _currentTurn;
     private bool _isCombatActive;
+    public bool isCombatActive => _isCombatActive;
+
+    //Victory / defeat screen (built in code)
+    private CombatResultScreen _resultScreen;
 
 
     //Call when scene starts
     private void Start()
     {
+        _resultScreen = CombatResultScreen.Create();
+        CombatInfoHUD.Create();
+
         StartCombat();
     }//end Start
 
@@ -33,18 +40,16 @@ public class CombatManager : MonoBehaviour
     {
         //Get the player and enemys
         _player = FindAnyObjectByType<Player>();
-        _player.ResetBlock();
         if (_player == null)
         {
             Debug.LogError("Player could not be found");
             return;
         }
+        _player.ResetBlock();
 
         GameObject enemyObject = Instantiate(_enemyPrefab);
 
         _enemy = enemyObject.GetComponentInChildren<Enemy>();
-
-        _enemy.MakeEnemy();
 
        //_enemy = FindAnyObjectByType<Enemy>();
 
@@ -53,6 +58,9 @@ public class CombatManager : MonoBehaviour
             Debug.LogError("enemy could not be found");
             return;
         }
+
+        //The last node on the map is the boss, which gets boosted stats
+        _enemy.MakeEnemy(IsBossEncounter());
 
         //Reset combat trackers (turn number and combat active boolean)
         turnNumber = 1;
@@ -71,9 +79,45 @@ public class CombatManager : MonoBehaviour
         }//end if
 
         _isCombatActive = false;
-        SceneManager.LoadScene("Map");
         RunState.CompleteCurrentNode();
+
+        //Beating the boss finishes the run, otherwise go back to the map
+        if (RunState.RunCompleted == true)
+        {
+            Debug.Log("Run complete!");
+            _resultScreen.ShowRunVictory(turnNumber);
+        }//end if
+        else
+        {
+            _resultScreen.ShowEnemyDefeated(turnNumber);
+        }//end else
     }
+
+    //Called when the player dies
+    public void LoseCombat()
+    {
+        if (_isCombatActive == false)
+        {
+            return;
+        }//end if
+
+        _isCombatActive = false;
+        Debug.Log("Player lost");
+        _resultScreen.ShowDefeat(turnNumber);
+    }//end LoseCombat
+
+    //Checks if the map node we entered is the boss node
+    private bool IsBossEncounter()
+    {
+        int index = RunState.CurrentNodeIndex;
+
+        if (index < 0 || index >= RunState.Nodes.Count)
+        {
+            return false;
+        }//end if
+
+        return RunState.Nodes[index].encounterType == "Boss";
+    }//end IsBossEncounter
 
     public void StartPlayerTurn() 
     {
@@ -84,6 +128,13 @@ public class CombatManager : MonoBehaviour
         }//end if
 
         _player.RestoreEnergy();
+
+        //Each turn gets a new expression (new operators)
+        ExpressionManager expressionManager = FindAnyObjectByType<ExpressionManager>();
+        if (expressionManager != null)
+        {
+            expressionManager.RandomizeExpressions();
+        }//end if
 
         Debug.Log("Player Turn: " + turnNumber);
     }
@@ -98,8 +149,7 @@ public class CombatManager : MonoBehaviour
 
         if(CheckDefeatConditions() == true)
         {
-            _isCombatActive = false;
-            Debug.Log("Player lost");
+            LoseCombat();
             return;
         }//end if
 
@@ -175,8 +225,7 @@ public class CombatManager : MonoBehaviour
 
         if(CheckDefeatConditions() == true)
         {
-            Debug.Log("Player lost");
-            _isCombatActive = false;
+            LoseCombat();
             return;
         }//end if
 

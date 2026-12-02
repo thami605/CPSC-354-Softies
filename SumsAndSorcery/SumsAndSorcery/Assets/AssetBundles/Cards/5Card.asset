@@ -15,7 +15,7 @@ MonoBehaviour:
   cardName: Five
   description: Description for 5
   cardType: 00000000i
-  cost: 1
+  cost: 2
   health: 5
   damageMax: 5
   cardSprite: {fileID: -367870751970431143, guid: f7ed6ebc6e7676e4b88a05e136223a81, type: 3}

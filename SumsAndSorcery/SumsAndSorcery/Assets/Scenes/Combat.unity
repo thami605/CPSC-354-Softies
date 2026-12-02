@@ -2058,6 +2058,8 @@ MonoBehaviour:
   cardUIPrefab: {fileID: 5097010149759828162, guid: 1e43b37a9f0d04d249bdc42fb05581c6, type: 3}
   deck: {fileID: 1038530613}
   expressionManager: {fileID: 986623320}
+  maxHandSize: 10
+  startingHandSize: 7
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -5157,6 +5159,10 @@ MonoBehaviour:
   - {fileID: 73852907}
   - {fileID: 1166723518}
   resultSlot: {fileID: 1284892011}
+  operators: 0000000002000000i
+  operatorLabels:
+  - {fileID: 858895174}
+  - {fileID: 78668485}
 --- !u!1 &1126626341
 GameObject:
   m_ObjectHideFlags: 0
@@ -7752,7 +7758,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1689806187
 RectTransform:
   m_ObjectHideFlags: 0

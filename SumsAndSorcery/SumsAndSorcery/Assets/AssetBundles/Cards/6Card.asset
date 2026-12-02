@@ -15,7 +15,7 @@ MonoBehaviour:
   cardName: Six
   description: Description for 6
   cardType: 00000000i
-  cost: 1
+  cost: 2
   health: 6
   damageMax: 6
   cardSprite: {fileID: 5232553054636232374, guid: 7ad4403b66ee5094193fc9db43cc34fc, type: 3}

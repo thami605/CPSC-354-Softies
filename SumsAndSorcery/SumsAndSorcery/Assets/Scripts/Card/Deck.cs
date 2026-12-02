@@ -8,7 +8,6 @@
  * Modifications:  Listed at the bottom of the file. 
  **********************************************************************/
 using System.Collections.Generic;
-using NUnit.Framework;
 using UnityEngine;
 
 public class Deck : MonoBehaviour
@@ -41,7 +40,9 @@ public class Deck : MonoBehaviour
     //Shuffles the deck
     public void ShuffleDeck()
     {
-        for(int i = getDrawPileCount(); i > 0; i--)
+        //Fisher-Yates shuffle. Starts at the LAST index (Count - 1). It used to start at Count,
+        //which is out of range, so the very first swap threw an exception and the deck was never shuffled.
+        for(int i = getDrawPileCount() - 1; i > 0; i--)
         {
 
             int random = Random.Range(0, i + 1);
@@ -64,6 +65,13 @@ public class Deck : MonoBehaviour
             _discardPile.Clear();
 
             ShuffleDeck();
+        }//end if
+
+        //If there is still nothing to draw (every card is in hand/expression), stop
+        if(_drawPile.Count == 0)
+        {
+            Debug.Log("No cards left to draw!");
+            return null;
         }//end if
 
         //Get the drawn card and remove it from the draw pile
