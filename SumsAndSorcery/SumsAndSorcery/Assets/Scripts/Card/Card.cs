@@ -15,28 +15,31 @@ using UnityEngine;
 public class Card : ScriptableObject
 {
     public string cardName;
+    public string description;
     public List<CardType> cardType;
     public int cost;
     public int health;
-    public int damageMin;
     public int damageMax;
     public Sprite cardSprite;
-    public List<DamageType> damageType;
 
     public enum CardType
     {
-        filler1,
-        filler2,
-        filler3,
-        filler4
+        numerical,
+        power
     }
 
-    public enum DamageType
+    // Initialization method
+    public void Initialize(string name, string desc, List<CardType> types, int cost, int health, int damageMax, Sprite sprite)
     {
-        filler1,
-        filler2,
-        filler3
+        this.cardName = name;
+        this.description = desc;
+        this.cardType = types;
+        this.cost = cost;
+        this.health = health;
+        this.damageMax = damageMax;
+        this.cardSprite = sprite;
     }
+    
 }
 
 

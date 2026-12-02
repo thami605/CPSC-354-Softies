@@ -11,7 +11,12 @@ using UnityEngine;
 
 public class ExpressionManager : MonoBehaviour
 {
-    
+
+    public void AddCard(Card card)
+    {
+        
+    }
+
 }
 
 /**********************************************************************/

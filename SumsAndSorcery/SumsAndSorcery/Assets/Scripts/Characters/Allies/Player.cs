@@ -35,8 +35,20 @@ public class Player : CharacterBase
         _currentEnergy = 10;
 
         _currentGold = 0;
+
+        InitializeDeck();
     }//end MakePlayer
 
+    private void InitializeDeck()
+    {
+        deck = new Deck();
+        for (int i = 0; i < 7; i++)
+        {
+            // Add cards to the deck here
+            // Example: deck.AddCard(new Card("CardName", cost, effect));
+        }
+        
+    }
     public void PlayCard()//needs card Card in params
     {
 
@@ -92,14 +104,23 @@ public class Player : CharacterBase
     }//end AddCard
 }//end Player
 
-/**********************************************************************/
-/*
-/* MODIFICATION HISTORY
-/*
-/**********************************************************************/
-/* Author:     Tre Hamilton, Noah Stern                                                   
-/* Date:       November 29, 2026
-/* Update:     Implemented each function to create a prefab
-/* Time Spent: 30 minutes
-/*
-/**********************************************************************/
+/**********************************************************************
+ *
+ * MODIFICATION HISTORY
+ *
+ **********************************************************************/
+/**********************************************************************
+ * Author:     Tre Hamilton, Noah Stern                                                   
+ * Date:       November 29, 2026
+ * Update:     Implemented each function to create a prefab
+ * Time Spent: 30 minutes
+ *
+ **********************************************************************/
+ /**********************************************************************
+ * Author:     Tre Hamilton
+ * Date:       December 1, 2026
+ * Update:     Added card initialization and deck creation to player 
+ *             prefab
+ * Time Spent: 30 minutes
+ *
+ **********************************************************************/
