@@ -103,6 +103,11 @@ public class PauseHandler : MonoBehaviour
 
     }
 
+    public void ExitGame()
+    {
+        Application.Quit();
+    }
+
     // Name:        Retry
     // Description: Reloads the level
     // Parameters:  None

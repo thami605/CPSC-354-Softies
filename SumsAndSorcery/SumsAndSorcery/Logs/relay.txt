@@ -3228,3 +3228,226 @@
 [2026-12-02T08:29:48.704Z] [INFO] log Shutdown request received from client editor-18292-ylq62u
 [2026-12-02T08:29:48.706Z] [INFO] log Unity client requested immediate shutdown - shutting down now, reason: Shutdown requested by client
 [2026-12-02T08:29:48.707Z] [INFO] log Shutdown: Initiating graceful shutdown: Shutdown requested by client
+[2026-12-03T05:18:07.875Z] [INFO] relay.startup port=9001 mcpClientPort=9002 editorPid=22424
+[2026-12-03T05:18:07.879Z] [INFO] log === RELAY SERVER STARTED === (unity-ai-relay v1.0.12-build.100)
+[2026-12-03T05:18:07.911Z] [INFO] log TLS trust: NODE_USE_SYSTEM_CA=on systemCAs=178 bundledCAs=118
+[2026-12-03T05:18:07.912Z] [INFO] log Starting relay server...
+[2026-12-03T05:18:07.912Z] [INFO] log Command line arguments: ["bun","B:/~BUN/root/relay_win.exe","--relay","--port","9001","--mcp-client-port","9002","--editor-pid","22424","--shutdown-delay","180","--log-dir","C:\\Users\\Noah Stern\\OneDrive\\Documents\\GitHub\\CPSC-354-Softies\\SumsAndSorcery\\SumsAndSorcery\\Logs"]
+[2026-12-03T05:18:07.913Z] [INFO] log Parsed config: {"port":9001,"mcpClientPort":9002,"editorPid":"22424","shutdownDelaySeconds":180}
+[2026-12-03T05:18:07.914Z] [INFO] log Initializing relay components...
+[2026-12-03T05:18:07.914Z] [INFO] log Creating RelayEditor...
+[2026-12-03T05:18:07.928Z] [INFO] log WebSocket server started
+[2026-12-03T05:18:07.931Z] [INFO] log Relay server initialization completed
+[2026-12-03T05:18:07.932Z] [INFO] log MCP Client initialized at port: 9002
+[2026-12-03T05:18:07.938Z] [WARN] log [shell-env] Shell environment did not contain a PATH variable
+[2026-12-03T05:18:07.940Z] [INFO] log Unity MCP Relay server started | Port: 9002 | Endpoints: /mcp/start-server, /mcp/stop-server, /mcp/server-status, /mcp/call-tool
+[2026-12-03T05:18:08.134Z] [INFO] log Unity client connected with ID: editor-22424-1ycx7o (relay 1.0.12-build.100)
+[2026-12-03T05:18:08.134Z] [INFO] connection.established clientId=editor-22424-1ycx7o port=9001
+[2026-12-03T05:18:09.061Z] [DEBUG] message.received type=gateway/providers_request
+[2026-12-03T05:18:09.103Z] [DEBUG] log [cursor] getCursorPostInstall: loginExec command="agent"
+[2026-12-03T05:18:09.280Z] [DEBUG] log [provider-version] Fetched versions: [{"id":"codex","version":"0.9.5","isCustom":true},{"id":"gemini","isCustom":true}]
+[2026-12-03T05:18:09.281Z] [DEBUG] log Sent provider versions: 2 providers
+[2026-12-03T05:33:03.218Z] [INFO] log Domain reload signal received from client editor-22424-1ycx7o
+[2026-12-03T05:33:03.220Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T05:33:03.221Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T05:33:03.239Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T05:33:03.239Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T05:33:03.241Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-03T05:33:03.241Z] [WARN] connection.lost clientId=null
+[2026-12-03T05:33:03.242Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-03T05:33:03.244Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-03T05:33:10.468Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-03T05:33:10.469Z] [INFO] log Unity client connected with ID: editor-22424-a13y9q (relay 1.0.12-build.100)
+[2026-12-03T05:33:10.470Z] [INFO] connection.established clientId=editor-22424-a13y9q port=9001
+[2026-12-03T05:33:12.280Z] [DEBUG] message.received type=gateway/providers_request
+[2026-12-03T05:33:12.329Z] [DEBUG] log [cursor] getCursorPostInstall: loginExec command="agent"
+[2026-12-03T05:33:12.556Z] [DEBUG] log [provider-version] Fetched versions: [{"id":"codex","version":"0.9.5","isCustom":true},{"id":"gemini","isCustom":true}]
+[2026-12-03T05:33:12.557Z] [DEBUG] log Sent provider versions: 2 providers
+[2026-12-03T05:34:54.712Z] [INFO] log Domain reload signal received from client editor-22424-a13y9q
+[2026-12-03T05:34:54.713Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T05:34:54.713Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T05:34:54.724Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T05:34:54.725Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T05:34:54.726Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-03T05:34:54.727Z] [WARN] connection.lost clientId=null
+[2026-12-03T05:34:54.728Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-03T05:34:54.728Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-03T05:35:02.255Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-03T05:35:02.255Z] [INFO] log Unity client connected with ID: editor-22424-bws2md (relay 1.0.12-build.100)
+[2026-12-03T05:35:02.256Z] [INFO] connection.established clientId=editor-22424-bws2md port=9001
+[2026-12-03T05:35:04.198Z] [DEBUG] message.received type=gateway/providers_request
+[2026-12-03T05:35:04.235Z] [DEBUG] log [cursor] getCursorPostInstall: loginExec command="agent"
+[2026-12-03T05:35:04.404Z] [DEBUG] log [provider-version] Fetched versions: [{"id":"codex","version":"0.9.5","isCustom":true},{"id":"gemini","isCustom":true}]
+[2026-12-03T05:35:04.405Z] [DEBUG] log Sent provider versions: 2 providers
+[2026-12-03T05:35:41.254Z] [INFO] log Domain reload signal received from client editor-22424-bws2md
+[2026-12-03T05:35:41.255Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T05:35:41.255Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T05:35:41.266Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T05:35:41.267Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T05:35:41.267Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-03T05:35:41.268Z] [WARN] connection.lost clientId=null
+[2026-12-03T05:35:41.269Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-03T05:35:41.269Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-03T05:35:48.678Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-03T05:35:48.679Z] [INFO] log Unity client connected with ID: editor-22424-f9xf76 (relay 1.0.12-build.100)
+[2026-12-03T05:35:48.679Z] [INFO] connection.established clientId=editor-22424-f9xf76 port=9001
+[2026-12-03T05:35:49.944Z] [DEBUG] message.received type=gateway/providers_request
+[2026-12-03T05:35:49.991Z] [DEBUG] log [cursor] getCursorPostInstall: loginExec command="agent"
+[2026-12-03T05:35:50.171Z] [DEBUG] log [provider-version] Fetched versions: [{"id":"codex","version":"0.9.5","isCustom":true},{"id":"gemini","isCustom":true}]
+[2026-12-03T05:35:50.172Z] [DEBUG] log Sent provider versions: 2 providers
+[2026-12-03T05:36:04.863Z] [INFO] log Domain reload signal received from client editor-22424-f9xf76
+[2026-12-03T05:36:04.863Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T05:36:04.864Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T05:36:04.875Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T05:36:04.876Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T05:36:04.877Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-03T05:36:04.877Z] [WARN] connection.lost clientId=null
+[2026-12-03T05:36:04.878Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-03T05:36:04.879Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-03T05:36:12.187Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-03T05:36:12.188Z] [INFO] log Unity client connected with ID: editor-22424-eibnmw (relay 1.0.12-build.100)
+[2026-12-03T05:36:12.189Z] [INFO] connection.established clientId=editor-22424-eibnmw port=9001
+[2026-12-03T05:36:13.342Z] [DEBUG] message.received type=gateway/providers_request
+[2026-12-03T05:36:13.389Z] [DEBUG] log [cursor] getCursorPostInstall: loginExec command="agent"
+[2026-12-03T05:36:13.575Z] [DEBUG] log [provider-version] Fetched versions: [{"id":"codex","version":"0.9.5","isCustom":true},{"id":"gemini","isCustom":true}]
+[2026-12-03T05:36:13.576Z] [DEBUG] log Sent provider versions: 2 providers
+[2026-12-03T05:36:20.155Z] [INFO] log Domain reload signal received from client editor-22424-eibnmw
+[2026-12-03T05:36:20.156Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T05:36:20.156Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T05:36:20.165Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T05:36:20.165Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T05:36:20.166Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-03T05:36:20.166Z] [WARN] connection.lost clientId=null
+[2026-12-03T05:36:20.167Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-03T05:36:20.168Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-03T05:36:27.600Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-03T05:36:27.601Z] [INFO] log Unity client connected with ID: editor-22424-sbf086 (relay 1.0.12-build.100)
+[2026-12-03T05:36:27.601Z] [INFO] connection.established clientId=editor-22424-sbf086 port=9001
+[2026-12-03T05:36:28.804Z] [DEBUG] message.received type=gateway/providers_request
+[2026-12-03T05:36:28.851Z] [DEBUG] log [cursor] getCursorPostInstall: loginExec command="agent"
+[2026-12-03T05:36:29.034Z] [DEBUG] log [provider-version] Fetched versions: [{"id":"codex","version":"0.9.5","isCustom":true},{"id":"gemini","isCustom":true}]
+[2026-12-03T05:36:29.034Z] [DEBUG] log Sent provider versions: 2 providers
+[2026-12-03T05:39:37.193Z] [INFO] log Domain reload signal received from client editor-22424-sbf086
+[2026-12-03T05:39:37.194Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T05:39:37.195Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T05:39:37.211Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T05:39:37.212Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T05:39:37.212Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-03T05:39:37.213Z] [WARN] connection.lost clientId=null
+[2026-12-03T05:39:37.213Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-03T05:39:37.214Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-03T05:39:44.477Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-03T05:39:44.477Z] [INFO] log Unity client connected with ID: editor-22424-3wx5te (relay 1.0.12-build.100)
+[2026-12-03T05:39:44.478Z] [INFO] connection.established clientId=editor-22424-3wx5te port=9001
+[2026-12-03T05:39:45.916Z] [DEBUG] message.received type=gateway/providers_request
+[2026-12-03T05:39:45.967Z] [DEBUG] log [cursor] getCursorPostInstall: loginExec command="agent"
+[2026-12-03T05:39:46.163Z] [DEBUG] log [provider-version] Fetched versions: [{"id":"codex","version":"0.9.5","isCustom":true},{"id":"gemini","isCustom":true}]
+[2026-12-03T05:39:46.163Z] [DEBUG] log Sent provider versions: 2 providers
+[2026-12-03T05:39:49.463Z] [INFO] log Domain reload signal received from client editor-22424-3wx5te
+[2026-12-03T05:39:49.464Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T05:39:49.464Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T05:39:49.476Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T05:39:49.477Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T05:39:49.477Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-03T05:39:49.478Z] [WARN] connection.lost clientId=null
+[2026-12-03T05:39:49.479Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-03T05:39:49.479Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-03T05:39:57.165Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-03T05:39:57.165Z] [INFO] log Unity client connected with ID: editor-22424-wql8rv (relay 1.0.12-build.100)
+[2026-12-03T05:39:57.166Z] [INFO] connection.established clientId=editor-22424-wql8rv port=9001
+[2026-12-03T05:40:00.254Z] [INFO] log Domain reload signal received from client editor-22424-wql8rv
+[2026-12-03T05:40:00.255Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T05:40:00.255Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T05:40:00.277Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T05:40:00.277Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T05:40:00.278Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-03T05:40:00.279Z] [WARN] connection.lost clientId=null
+[2026-12-03T05:40:00.279Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-03T05:40:00.280Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-03T05:40:08.242Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-03T05:40:08.243Z] [INFO] log Unity client connected with ID: editor-22424-p2q3f6 (relay 1.0.12-build.100)
+[2026-12-03T05:40:08.244Z] [INFO] connection.established clientId=editor-22424-p2q3f6 port=9001
+[2026-12-03T05:40:10.070Z] [DEBUG] message.received type=gateway/providers_request
+[2026-12-03T05:40:10.116Z] [DEBUG] log [cursor] getCursorPostInstall: loginExec command="agent"
+[2026-12-03T05:40:10.296Z] [DEBUG] log [provider-version] Fetched versions: [{"id":"codex","version":"0.9.5","isCustom":true},{"id":"gemini","isCustom":true}]
+[2026-12-03T05:40:10.296Z] [DEBUG] log Sent provider versions: 2 providers
+[2026-12-03T05:43:29.962Z] [INFO] log Domain reload signal received from client editor-22424-p2q3f6
+[2026-12-03T05:43:29.962Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T05:43:29.963Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T05:43:29.975Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T05:43:29.976Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T05:43:29.976Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-03T05:43:29.977Z] [WARN] connection.lost clientId=null
+[2026-12-03T05:43:29.978Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-03T05:43:29.978Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-03T05:43:37.501Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-03T05:43:37.502Z] [INFO] log Unity client connected with ID: editor-22424-orckai (relay 1.0.12-build.100)
+[2026-12-03T05:43:37.502Z] [INFO] connection.established clientId=editor-22424-orckai port=9001
+[2026-12-03T05:43:39.458Z] [DEBUG] message.received type=gateway/providers_request
+[2026-12-03T05:43:39.496Z] [DEBUG] log [cursor] getCursorPostInstall: loginExec command="agent"
+[2026-12-03T05:43:39.710Z] [DEBUG] log [provider-version] Fetched versions: [{"id":"codex","version":"0.9.5","isCustom":true},{"id":"gemini","isCustom":true}]
+[2026-12-03T05:43:39.710Z] [DEBUG] log Sent provider versions: 2 providers
+[2026-12-03T05:43:56.840Z] [INFO] log Domain reload signal received from client editor-22424-orckai
+[2026-12-03T05:43:56.841Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T05:43:56.842Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T05:43:56.855Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T05:43:56.857Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-03T05:43:56.857Z] [WARN] connection.lost clientId=null
+[2026-12-03T05:43:56.858Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-03T05:43:56.858Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-03T05:43:56.856Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T05:44:04.549Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-03T05:44:04.550Z] [INFO] log Unity client connected with ID: editor-22424-kom8p2 (relay 1.0.12-build.100)
+[2026-12-03T05:44:04.550Z] [INFO] connection.established clientId=editor-22424-kom8p2 port=9001
+[2026-12-03T05:44:07.063Z] [DEBUG] message.received type=gateway/providers_request
+[2026-12-03T05:44:07.105Z] [DEBUG] log [cursor] getCursorPostInstall: loginExec command="agent"
+[2026-12-03T05:44:07.268Z] [DEBUG] log [provider-version] Fetched versions: [{"id":"codex","version":"0.9.5","isCustom":true},{"id":"gemini","isCustom":true}]
+[2026-12-03T05:44:07.268Z] [DEBUG] log Sent provider versions: 2 providers
+[2026-12-03T05:45:00.375Z] [INFO] log Domain reload signal received from client editor-22424-kom8p2
+[2026-12-03T05:45:00.376Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T05:45:00.376Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T05:45:00.388Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T05:45:00.388Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T05:45:00.389Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-03T05:45:00.390Z] [WARN] connection.lost clientId=null
+[2026-12-03T05:45:00.390Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-03T05:45:00.391Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-03T05:45:07.600Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-03T05:45:07.601Z] [INFO] log Unity client connected with ID: editor-22424-sejmk1 (relay 1.0.12-build.100)
+[2026-12-03T05:45:07.601Z] [INFO] connection.established clientId=editor-22424-sejmk1 port=9001
+[2026-12-03T05:45:09.446Z] [DEBUG] message.received type=gateway/providers_request
+[2026-12-03T05:45:09.484Z] [DEBUG] log [cursor] getCursorPostInstall: loginExec command="agent"
+[2026-12-03T05:45:09.644Z] [DEBUG] log [provider-version] Fetched versions: [{"id":"codex","version":"0.9.5","isCustom":true},{"id":"gemini","isCustom":true}]
+[2026-12-03T05:45:09.644Z] [DEBUG] log Sent provider versions: 2 providers
+[2026-12-03T05:45:58.174Z] [INFO] log Domain reload signal received from client editor-22424-sejmk1
+[2026-12-03T05:45:58.175Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T05:45:58.175Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T05:45:58.186Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T05:45:58.187Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T05:45:58.189Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-03T05:45:58.189Z] [WARN] connection.lost clientId=null
+[2026-12-03T05:45:58.190Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-03T05:45:58.191Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-03T05:46:05.855Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-03T05:46:05.856Z] [INFO] log Unity client connected with ID: editor-22424-qisony (relay 1.0.12-build.100)
+[2026-12-03T05:46:05.857Z] [INFO] connection.established clientId=editor-22424-qisony port=9001
+[2026-12-03T05:46:08.398Z] [DEBUG] message.received type=gateway/providers_request
+[2026-12-03T05:46:08.440Z] [DEBUG] log [cursor] getCursorPostInstall: loginExec command="agent"
+[2026-12-03T05:46:08.610Z] [DEBUG] log [provider-version] Fetched versions: [{"id":"codex","version":"0.9.5","isCustom":true},{"id":"gemini","isCustom":true}]
+[2026-12-03T05:46:08.611Z] [DEBUG] log Sent provider versions: 2 providers
+[2026-12-03T05:47:41.669Z] [INFO] log Domain reload signal received from client editor-22424-qisony
+[2026-12-03T05:47:41.670Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T05:47:41.671Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T05:47:41.682Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-03T05:47:41.682Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-03T05:47:41.683Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-03T05:47:41.683Z] [WARN] connection.lost clientId=null
+[2026-12-03T05:47:41.684Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-03T05:47:41.685Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-03T05:47:48.799Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-03T05:47:48.799Z] [INFO] log Unity client connected with ID: editor-22424-jkquxz (relay 1.0.12-build.100)
+[2026-12-03T05:47:48.800Z] [INFO] connection.established clientId=editor-22424-jkquxz port=9001
+[2026-12-03T05:47:51.297Z] [DEBUG] message.received type=gateway/providers_request
+[2026-12-03T05:47:51.339Z] [DEBUG] log [cursor] getCursorPostInstall: loginExec command="agent"
+[2026-12-03T05:47:51.520Z] [DEBUG] log [provider-version] Fetched versions: [{"id":"codex","version":"0.9.5","isCustom":true},{"id":"gemini","isCustom":true}]
+[2026-12-03T05:47:51.520Z] [DEBUG] log Sent provider versions: 2 providers

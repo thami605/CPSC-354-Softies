@@ -12,6 +12,10 @@ using UnityEngine.SceneManagement;
 
 public class CombatManager : MonoBehaviour
 {
+    //The win and loss screens
+    [SerializeField] private GameObject _winScreen;
+    [SerializeField] private GameObject _loseScreen;
+
     private Player _player;
     //private List<Enemy> _enemy; THE CORRECT VERSION, but not for the prototype
     [SerializeField] private GameObject _enemyPrefab;
@@ -58,7 +62,7 @@ public class CombatManager : MonoBehaviour
         turnNumber = 1;
         _isCombatActive = true;
 
-        Debug.Log("is combat active: " + _isCombatActive);
+        //Debug.Log("is combat active: " + _isCombatActive);
 
         StartPlayerTurn();
     }//end StartCombat
@@ -71,9 +75,18 @@ public class CombatManager : MonoBehaviour
         }//end if
 
         _isCombatActive = false;
-        SceneManager.LoadScene("Map");
         RunState.CompleteCurrentNode();
-    }
+
+        //If that was the boss, put the win screen up
+        if (RunState.RunCompleted == true)
+        {
+            _winScreen.SetActive(true);
+            return;
+        }//end if
+
+        SceneManager.LoadScene("Map");
+
+    }//end EndCombat
 
     public void StartPlayerTurn() 
     {
@@ -85,7 +98,7 @@ public class CombatManager : MonoBehaviour
 
         _player.RestoreEnergy();
 
-        Debug.Log("Player Turn: " + turnNumber);
+        //Debug.Log("Player Turn: " + turnNumber);
     }
 
     public void EndPlayerTurn() 
@@ -99,7 +112,8 @@ public class CombatManager : MonoBehaviour
         if(CheckDefeatConditions() == true)
         {
             _isCombatActive = false;
-            Debug.Log("Player lost");
+            _loseScreen.SetActive(true);
+            //Debug.Log("Player lost");
             return;
         }//end if
 
@@ -175,7 +189,8 @@ public class CombatManager : MonoBehaviour
 
         if(CheckDefeatConditions() == true)
         {
-            Debug.Log("Player lost");
+            _loseScreen.SetActive(true);
+            //Debug.Log("Player lost");
             _isCombatActive = false;
             return;
         }//end if
